@@ -1,0 +1,31 @@
+title = "placement-ztcg-internship gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+description = "Generic API key assignment"
+regex = '''(?i)(api[_-]?key|secret|token|password)\s*[:=]\s*['"][^'"]{8,}['"]'''
+tags = ["key", "secret"]
+
+[[rules]]
+id = "bearer-token"
+description = "Bearer token in code or headers"
+regex = '''(?i)bearer\s+[A-Za-z0-9._\-]{20,}'''
+tags = ["token"]
+
+[[rules]]
+id = "private-key"
+description = "Private key block"
+regex = '''-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----'''
+tags = ["key", "private"]
+
+[allowlist]
+description = "Allow synthetic decoy tokens in tests only"
+paths = [
+  '''tests/.*''',
+]
+regexes = [
+  '''synthetic-decoy-token''',
+]
